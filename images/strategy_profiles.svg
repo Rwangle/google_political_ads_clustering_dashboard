@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Arial, sans-serif">
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2937">How each advertiser type runs its ads</text>
+<text x="20" y="52" font-size="13" fill="#4b5563">Average share of each advertiser's California ads, in percent</text>
+<text x="230" y="84" font-size="13" text-anchor="middle" fill="#1f2937">Video ads</text>
+<text x="336" y="84" font-size="13" text-anchor="middle" fill="#1f2937">Image ads</text>
+<text x="442" y="84" font-size="13" text-anchor="middle" fill="#1f2937">Text ads</text>
+<text x="548" y="84" font-size="13" text-anchor="middle" fill="#1f2937">Age-targeted</text>
+<text x="654" y="84" font-size="13" text-anchor="middle" fill="#1f2937">Gender-targeted</text>
+<text x="20" y="119" font-size="14" font-weight="bold" fill="#1f2937">Targeted video</text>
+<text x="20" y="137" font-size="12" fill="#4b5563">623 advertisers</text>
+<rect x="178" y="96" width="104" height="54" fill="#2c5aa7"/><text x="230" y="129" font-size="16" text-anchor="middle" fill="#ffffff">93</text>
+<rect x="284" y="96" width="104" height="54" fill="#ebf3fd"/><text x="336" y="129" font-size="16" text-anchor="middle" fill="#1f2937">2</text>
+<rect x="390" y="96" width="104" height="54" fill="#e7effb"/><text x="442" y="129" font-size="16" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="496" y="96" width="104" height="54" fill="#2a58a6"/><text x="548" y="129" font-size="16" text-anchor="middle" fill="#ffffff">94</text>
+<rect x="602" y="96" width="104" height="54" fill="#3864ac"/><text x="654" y="129" font-size="16" text-anchor="middle" fill="#ffffff">87</text>
+<text x="20" y="175" font-size="14" font-weight="bold" fill="#1f2937">Text-first</text>
+<text x="20" y="193" font-size="12" fill="#4b5563">459 advertisers</text>
+<rect x="178" y="152" width="104" height="54" fill="#e9f1fc"/><text x="230" y="185" font-size="16" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="284" y="152" width="104" height="54" fill="#edf4fe"/><text x="336" y="185" font-size="16" text-anchor="middle" fill="#1f2937">1</text>
+<rect x="390" y="152" width="104" height="54" fill="#2555a4"/><text x="442" y="185" font-size="16" text-anchor="middle" fill="#ffffff">96</text>
+<rect x="496" y="152" width="104" height="54" fill="#e9f1fc"/><text x="548" y="185" font-size="16" text-anchor="middle" fill="#1f2937">3</text>
+<rect x="602" y="152" width="104" height="54" fill="#ebf3fd"/><text x="654" y="185" font-size="16" text-anchor="middle" fill="#1f2937">2</text>
+<text x="20" y="231" font-size="14" font-weight="bold" fill="#1f2937">Broad video</text>
+<text x="20" y="249" font-size="12" fill="#4b5563">386 advertisers</text>
+<rect x="178" y="208" width="104" height="54" fill="#567bba"/><text x="230" y="241" font-size="16" text-anchor="middle" fill="#ffffff">73</text>
+<rect x="284" y="208" width="104" height="54" fill="#e7effb"/><text x="336" y="241" font-size="16" text-anchor="middle" fill="#1f2937">4</text>
+<rect x="390" y="208" width="104" height="54" fill="#c1d1ea"/><text x="442" y="241" font-size="16" text-anchor="middle" fill="#1f2937">22</text>
+<rect x="496" y="208" width="104" height="54" fill="#c1d1ea"/><text x="548" y="241" font-size="16" text-anchor="middle" fill="#1f2937">22</text>
+<rect x="602" y="208" width="104" height="54" fill="#c3d3eb"/><text x="654" y="241" font-size="16" text-anchor="middle" fill="#1f2937">21</text>
+<text x="20" y="287" font-size="14" font-weight="bold" fill="#1f2937">Image-first</text>
+<text x="20" y="305" font-size="12" fill="#4b5563">239 advertisers</text>
+<rect x="178" y="264" width="104" height="54" fill="#dee9f7"/><text x="230" y="297" font-size="16" text-anchor="middle" fill="#1f2937">8</text>
+<rect x="284" y="264" width="104" height="54" fill="#3f69af"/><text x="336" y="297" font-size="16" text-anchor="middle" fill="#ffffff">84</text>
+<rect x="390" y="264" width="104" height="54" fill="#dee9f7"/><text x="442" y="297" font-size="16" text-anchor="middle" fill="#1f2937">8</text>
+<rect x="496" y="264" width="104" height="54" fill="#9fb6db"/><text x="548" y="297" font-size="16" text-anchor="middle" fill="#1f2937">38</text>
+<rect x="602" y="264" width="104" height="54" fill="#dee9f7"/><text x="654" y="297" font-size="16" text-anchor="middle" fill="#1f2937">8</text>
+</svg>
