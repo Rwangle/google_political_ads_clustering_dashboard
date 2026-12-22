@@ -1,122 +1,77 @@
-DESCRIPTION
-This project builds a data pipeline and interactive dashboard to analyze political advertising strategies in California using the Google Political Ads Transparency dataset.
-The system processes raw advertising data, engineers advertiser-level behavioral features, applies multiple clustering algorithms (K-Means and Hierarchical Clustering), detects outliers using DBSCAN, and outputs a final dataset (tableau_dashboard.csv) for visualization.
-An interactive Tableau dashboard is included, allowing users to explore advertiser behavior, compare clustering methods, and analyze targeting strategies, spending patterns, and efficiency metrics. The dashboard is not generated programmatically but is built on top of the pipeline output for interpretability and analysis.
-Link to Github repo: https://github.com/Rwangle/google_political_ads_clustering_dashboard
+# How California political advertisers spend on Google
 
-INSTALLATION
-Step 1 — Download Raw Data
-Option A (Recommended for Reproducibility):
-Download the exact dataset snapshot used for this project:
-https://drive.google.com/drive/folders/1dEoctfTQRWxuXUxLEBpqajpCfpOXzpza?usp=sharing
-This ensures results match those reported in the final report.
+Political ad data is public but hard to read. This project turns Google's raw files into four clear advertiser types, and an interactive dashboard for exploring them.
 
-Option B (Original Source):
-Go to the Google Political Ads Transparency site:
-https://adstransparency.google.com/political?region=US&topic=political
-Click “Export Data” → “Download CSV”
-This will download a ZIP file containing multiple CSV files.
-Note: Using a fresh download may produce slightly different results.
+**[Open the live Tableau dashboard](https://public.tableau.com/app/profile/karn.patel/viz/PoliticalAdsDashboard/Dashboard2?publish=yes)** · [SQL analysis and results](sql/README.md)
 
-Step 2 — Download the project repository (ZIP) from GitHub
-Extract the ZIP file to your desired working directory
-NOTE: For grading purposes, the zip file submission contains all of this.
+## What we found
 
-Step 3 — Place Raw Data in Correct Folder
-Inside the project folder, locate the data/ directory
-Create a subfolder named: data/raw/
-Extract all CSV files from the Google dataset ZIP into this data/raw/ folder
+We grouped 1,781 advertisers who ran 52,071 ads aimed at California. After setting aside 74 with unusual behavior, four types stood out:
 
-Important:
-The folder must be named exactly raw
-The CSV filenames should remain unchanged
+| Advertiser type | Advertisers | Main ad format | Median total spend |
+|---|---|---|---|
+| **Targeted video:** aims by age and gender | 623 | Video (93%) | $17,600 |
+| **Text-first:** little age or gender targeting | 459 | Text (96%) | $2,200 |
+| **Broad video:** little age targeting | 386 | Video (73%) | $39,650 |
+| **Image-first** | 239 | Image (84%) | $2,600 |
 
-EXECUTION
-Step 1 — Load Data into SQLite Database
-Run the following script: 
-python load_political_ads.py
+Ad format and targeting separate these groups more than budget does.
 
-What this does:
-Reads raw CSV files from data/raw/
-Cleans and filters relevant columns
+![Table chart of ad format and targeting for the four advertiser types](images/strategy_profiles.svg)
 
-Creates a SQLite database:
-db/political_ads.db
+SQL analysis of the same data adds the bigger picture:
 
-Step 2 — Inspect Data (Optional but Recommended)
-Run:
-python inspect_political_ads.py
-What this does:
-Prints summaries of each dataset
-Verifies data integrity and structure
-Confirms tables were loaded correctly
+- **A few advertisers dominate.** The top 10% account for 98% of political ad spending shown in California.
+- **Spending comes late.** In 2020, 2022 and 2024, about two-thirds of the last six months' US spending came in the final eight full weeks before Election Day.
+- **Most advertisers don't return.** Only about 1 in 5 from one election cycle advertised again in the next under the same account.
 
-Step 3 — Run Full Pipeline
+## How it works
 
-Run:
-python run_pipeline.py
+1. **Load:** raw Google CSV files go into a SQLite database.
+2. **Build features:** four source tables become 20 features per advertiser, covering spending, timing, ad format, targeting and location.
+3. **Set aside outliers:** DBSCAN flags unusual advertisers and gives a reason for each.
+4. **Group:** K-Means forms the four types, and hierarchical clustering checks them. The two methods agree on 71% of advertisers.
+5. **Label:** random forests find what makes each group different and name it.
+6. **Explore:** results go to a Tableau dashboard, where users can switch between methods.
 
-What this does:
-Performs feature engineering (California-focused advertisers)
-Detects outliers using DBSCAN
-Runs K-Means and Hierarchical clustering
-Generates validation metrics
-Outputs final dataset and visualizations
+## Run it yourself
 
-Step 4 — Locate Output Files
-After running the pipeline, the following will be created:
-output/
-│
-├── data/
-│   └── tableau_dashboard.csv   ← FINAL DATASET FOR DASHBOARD
-│   └── Contains other csv and json outputs such as validation_metrics.json
-│
-├── figures/
-│   └── (clustering and validation visualizations)
+You need Python 3 and these packages:
 
-Step 5 — Open Tableau Dashboard
-Option A — Use Included Tableau File
-Go to the Tableau/ folder
-Open:
-Political Ads Dashboard.twbx
+```
+pip install pandas numpy scikit-learn scipy matplotlib
+```
 
-If needed, reconnect the data source to:
-output/data/tableau_dashboard.csv
+1. **Get the data.** Download our [exact snapshot](https://drive.google.com/drive/folders/1dEoctfTQRWxuXUxLEBpqajpCfpOXzpza?usp=sharing), or a newer copy from the [Google Ads Transparency Center](https://adstransparency.google.com/political?region=US&topic=political) (results will differ slightly). Put the CSV files in `data/raw/` without renaming them.
+2. **Load the database:** `python load_political_ads.py`
+3. **Run the pipeline:** `python run_pipeline.py`
 
-Option B — Use Tableau Public Link
-Open the .txt file in the Tableau/ folder
-Copy and paste the Tableau Public link into your browser
-View the fully interactive dashboard online
+Results are saved in `output/`. The dashboard uses `output/data/tableau_dashboard.csv`, and `tableau/` has a copy you can open in Tableau.
 
-FINAL PROJECT STRUCTURE
-After completing all steps, your directory should look like:
-project_root/
-│
-├── data/
-│   ├── raw/                ← downloaded Google data
-│   └── processed/
-│
-├── db/
-│   └── political_ads.db
-│
-├── output/
-│   ├── data/
-│   │   └── tableau_dashboard.csv
-│   └── figures/
-│
-├── src/                   ← pipeline modules
-│
-├── Tableau/
-│   ├── Political Ads Dashboard.twbx
-│   ├── tableau_dashboard.csv
-│   └── (link .txt file)
-│
-├── load_political_ads.py
-├── inspect_political_ads.py
-├── run_pipeline.py
+## What's in this repo
 
-NOTES
-The dashboard uses precomputed results from the pipeline
-Clustering methods (K-Means and Hierarchical) can be toggled within the dashboard
-Outliers are labeled and explained directly in the dataset and UI
-The Tableau dashboard is the primary interface for exploring results
+| Path | Contents |
+|---|---|
+| `load_political_ads.py` | Loads the raw CSV files into SQLite |
+| `inspect_political_ads.py` | Prints a summary of each table |
+| `run_pipeline.py`, `src/` | Feature building, outlier detection, clustering and validation |
+| `sql/` | Eight analysis queries with results |
+| `tableau/` | Dashboard file and public link |
+
+## Limitations
+
+- **The groups overlap.** The silhouette score is 0.19, so treat the types as common patterns rather than strict categories.
+- **Costs are estimates.** Google reports each ad's spend and impressions as ranges, so we use the middle of each range.
+- **Total spend covers all states,** not only California.
+- **This covers Google only,** not Meta, TV or other platforms.
+
+## Team
+
+Course project for CSE 6242, Data and Visual Analytics, Georgia Tech, Spring 2026.
+
+- **Roger Wang:** overall pipeline and project structure; data loading, cleaning and feature building
+- **Rohit Kuppireddy:** data loading, cleaning and feature building
+- **Ankit Mittal:** outlier detection, clustering and cluster labels
+- **Karn Patel and Vaishnavi Sai Mullapudi:** Tableau dashboard
+
+The SQL analysis was added in December 2026, after the course ended.
